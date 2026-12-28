@@ -1,0 +1,91 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Last-mile cluster review • Rujjivit Tapashcharya</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f6;color:#122f42;font:15px/1.47 system-ui,sans-serif;font-variant-numeric:tabular-nums}header{background:#102f43;color:white;border-top:5px solid #20bb9c}main,.max{max-width:1160px;margin:auto;padding:24px}h1,h2,p{margin:0}h1{font-size:clamp(25px,4vw,35px);letter-spacing:-1px}header p{color:#c8dce0}h2{font-size:19px;margin-bottom:6px;letter-spacing:-.3px}.tag{color:#00735e;text-transform:uppercase;letter-spacing:1.4px;font-weight:750;font-size:11px}header .tag{color:#79e1c8}.flex,.filters{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}button,select,input{font:inherit;color:inherit;accent-color:#007865}button,select{border:1px solid #cadada;background:white;border-radius:6px;font-weight:600;padding:8px 12px;cursor:pointer;font-size:14px}button:hover,button.on{background:#096d61;color:white;border-color:#096d61}button:focus-visible,select:focus-visible{outline:3px solid #f4a442}header button{color:#163148}.filters{justify-content:flex-start;margin-bottom:16px}.filters button:last-child{margin-left:auto}.g{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:15px}.two{grid-template-columns:1.12fr 1fr}.box{border:1px solid #dce6e6;border-radius:10px;background:white;padding:19px;min-width:0}.kpi{font-size:30px;line-height:1.4;font-weight:720;letter-spacing:-1px}.sub,small{font-size:13px;color:#516978}.stack{display:flex;flex-direction:column;gap:15px}.note{background:#e1f3ee;padding:14px;border-radius:6px;margin-top:13px;color:#144b46;font-size:14px}.barrow{display:grid;grid-template-columns:46px 1fr 49px;align-items:center;gap:10px;margin-top:10px;text-align:left;font-size:14px}.track{height:12px;background:#edf1f2;overflow:hidden;border-radius:3px}.track i{display:block;background:#098476;height:100%}.barrow b{text-align:right}.barrow button{padding:3px 5px}.reasons{grid-template-columns:155px 1fr 42px}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap}td,th{border-bottom:1px solid #dee8e8;text-align:right;padding:8px}th{background:#f1f6f6}th:first-child,td:first-child{text-align:left}td button{padding:3px 9px}.sim input{width:100%}.sim label{font-weight:600;display:block;margin:14px 0 5px}.sim output{float:right;color:#006e5a}.result{margin-top:12px;background:#102f43;border-radius:7px;color:white;padding:13px 16px}.result b{color:#8cebd4;font-size:20px}.section{margin-bottom:16px}details{margin-top:16px}summary{font-weight:700;cursor:pointer}li{margin:7px 0}footer{text-align:center;margin:25px 0} .audit{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}.check{border:1px solid #dce6e6;border-radius:8px;padding:14px}.check select{width:100%;margin-top:8px}.check input{width:100%;border:0;border-bottom:1px solid #c2d7d7;padding:9px 3px;font-size:14px}.check p{min-height:42px} [hidden]{display:none!important}
+@media(max-width:780px){main,.max{padding:14px}.two,.audit{grid-template-columns:1fr}.g:not(.two){grid-template-columns:1fr 1fr}.box{padding:13px}.reasons{grid-template-columns:145px 1fr 32px}.filters button:last-child{margin:0}.g{gap:8px}header button{font-size:13px}.kpi{font-size:25px}}
+</style>
+<header><div class="max flex"><div><div class="tag">Operations portfolio &nbsp; / &nbsp; Synthetic data</div><h1>Last-mile cluster review</h1><p>Rujjivit Tapashcharya &nbsp; · &nbsp; 1–28 November 2026 &nbsp; · &nbsp; Simulation</p></div><div><button class="on" id="perf">Performance</button> <button id="audit">Partner readiness</button></div></div></header>
+<main><div id="review">
+<div class="filters"><select aria-label="Hub" id="hub"></select><select aria-label="Partner" id="partner"></select><select aria-label="Week" id="week"><option value="">All 4 weeks</option><option value="1">Week 1</option><option value="2">Week 2</option><option value="3">Week 3</option><option value="4">Week 4</option></select><button id="reset">Reset</button><button id="focusHub">Inspect H04</button><button id="csv">Export filtered CSV ↓</button></div>
+<div id="stats" class="g" aria-live="polite"></div>
+<div class="g two"><section class="box"><div class="tag">01 &nbsp; / &nbsp; Field priorities</div><h2 id="ranking"></h2><p class="sub">Sorted by failed first attempts. Select an ID to drill down.</p><div id="bars"></div><div class="note" id="insight"></div></section>
+<div class="stack"><section class="box"><div class="tag">02 &nbsp; / &nbsp; Diagnosis</div><h2>Why did first attempts fail?</h2><div id="reasons"></div><div id="split" style="margin-top:14px"></div><div class="sub" id="gap"></div></section>
+<section class="box sim"><div class="tag">03 &nbsp; / &nbsp; What-if model</div><h2>Earlier dispatch pilot</h2><p id="base" class="sub"></p><label for="rate">Share recovered <output id="r"></output></label><input type="range" min="0" max="100" value="30" step="5" id="rate"><label for="cost">Cost per repeat attempt <output id="c"></output></label><input type="range" min="0" max="60" step="1" value="24" id="cost"><div class="result" id="out" aria-live="polite"></div><p class="sub" style="margin-top:8px">Illustrative gross cost avoided before pilot costs. No realised savings.</p></section></div></div>
+<section class="box section"><div class="flex"><h2>Performance scorecard</h2><select id="by" aria-label="Group by"><option value="hub">By hub</option><option value="partner">By partner</option><option value="week">By week</option></select></div><div id="score" class="scroll"></div><p class="sub">Small samples can move sharply. Check volumes and route mix before coaching a partner.</p></section>
+<details class="box"><summary>Data source, formulas and assumptions</summary><ul>
+<li>Fictional practice case. No customer records or Meesho data. The embedded generator uses seed 27122026 for 10,000 unique shipments, ten fictional hubs and five partners per hub. Dates refer to first attempts. Every shipment has a final outcome.</li>
+<li>H04 and H08 have higher probabilities of late departure. H02 has more address errors. P18 has an extra risk of missing the route window. The model intentionally links late departures to missed windows. This tests prioritisation, not causality.</li>
+<li>First-attempt delivery rate = first-time deliveries ÷ all shipments. Every first miss gets one repeat attempt. Failed second attempts return to origin (RTO). RTO rate = returns ÷ shipments. Percentages use shipment counts as weights.</li>
+<li>Eligible records have both a late dispatch and a missed route window. Avoided repeats = eligible count × assumed recovery share, rounded to the nearest shipment. Gross avoided cost = avoided repeats × assumed marginal cost. The model holds volume fixed. It excludes fixed overhead, return freight and pilot costs.</li>
+<li>Reproduce the analysis in Excel using Export filtered CSV. In a PivotTable, put hub in Rows, outcome in Columns and count of id in Values. Show as % of row total. Compare dispatch groups inside H04. Week 1 covers 1–7 November and subsequent weeks follow consecutively.</li></ul></details></div>
+<div id="readiness" hidden><section class="box">
+<div class="tag">Field exercise &nbsp; / &nbsp; Fictional partner</div><h2>Should a new delivery partner go live?</h2>
+<p>Record a supervised dry run. Mark each check from observed evidence, assign an owner and set a due date for gaps. This practice checklist is independent of Meesho policy.</p>
+<div class="note" id="verdict" aria-live="polite"></div><div class="audit" id="checks"></div><div class="flex"><button id="exportAudit">Save review as text ↓</button><span class="sub">Local session only. Save before closing. Use fictional details.</span></div></section>
+<section class="box" style="margin-top:16px"><h2>First week after sign-off</h2><ol><li><b>Day 1</b> — Shadow a capped route, reconcile every parcel and review the first missed delivery together.</li><li><b>Days 2–3</b> — Compare dispatch time and failed attempts with a similar route. Ask the supervisor to demonstrate one correction.</li><li><b>Days 4–7</b> — Review proof of delivery, customer complaints, returns and cash reconciliation. Scale only after the cluster lead verifies corrective actions.</li></ol></section></div>
+<footer class="sub">Independent work sample &nbsp; · &nbsp; All entities and outcomes are simulated &nbsp; · &nbsp; Works offline</footer></main>
+<script>
+// All inputs are fictional. Reproducible 32-bit linear congruential generator.
+let seed=27122026;
+const rand=()=>((seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296);
+const tag=(prefix,n)=>prefix+String(n).padStart(2,'0');
+const data=Array.from({length:10000},(_,i)=>{
+ const day=1+Math.floor(i*28/10000),week=Math.ceil(day/7),h=1+Math.floor(rand()*10),p=1+5*(h-1)+Math.floor(rand()*5);
+ const late=rand()<(h===4?.54:h===8?.29:.11)+(day%7===0?.045:0);
+ const windowRisk=(late?.205:.018)+(p===18?.08:0);
+ const addressRisk=h===2?.086:.027, customerRisk=.052;
+ const u=rand(),reason=u<windowRisk?'Route window missed':u<windowRisk+addressRisk?'Address unclear':u<windowRisk+addressRisk+customerRisk?'Customer unavailable':'None';
+ const first=reason==='None',outcome=first?'Delivered first':rand()<(reason==='Route window missed'?.86:.66)?'Delivered second':'RTO';
+ return {id:'S'+(10001+i),date:'2026-11-'+tag('',day),week,hub:tag('H',h),partner:tag('P',p),dispatch:late?'After cutoff':'By cutoff',reason,outcome,attempts:first?1:2};
+});
+const sum=a=>{
+ const n=a.length,f=a.filter(r=>r.attempts===2).length,late=a.filter(r=>r.dispatch==='After cutoff').length, rto=a.filter(r=>r.outcome==='RTO').length,eligible=a.filter(r=>r.dispatch==='After cutoff'&&r.reason==='Route window missed').length;
+ return {n,f,late,rto,eligible,far:(n-f)/n};
+};
+const group=(a,key)=>[...new Set(a.map(r=>r[key]))].sort().map(k=>({name:k,...sum(a.filter(r=>r[key]===k))}));
+const $=id=>document.getElementById(id),pct=v=>Number.isFinite(v)?(v*100).toFixed(1)+'%':'—',num=n=>n.toLocaleString('en-IN');
+let active=[],s;
+const opts=(arr,t)=>'<option value="">All '+t+'</option>'+arr.map(x=>'<option>'+x.name+'</option>').join('');
+$('hub').innerHTML=opts(group(data,'hub'),'10 hubs');
+function fill(){let a=data.filter(x=>!$('hub').value||x.hub===$('hub').value);$('partner').innerHTML=opts(group(a,'partner'),'partners')}
+function drill(id){if(id.startsWith('H')){$('hub').value=id;fill();$('by').value='partner'}else{const row=data.find(x=>x.partner===id);$('hub').value=row.hub;fill();$('partner').value=id;$('by').value='week'}draw();window.scrollTo(0,0)}
+function bar(label,n,max,color){return '<div class="barrow '+(label.includes(' ')?'reasons':'')+'">'+(label.includes(' ')?label:'<button onclick="drill(\''+label+'\')">'+label+'</button>')+'<div class="track"><i style="width:'+100*n/Math.max(max,1)+'%;background:'+color+'"></i></div><b>'+n+'</b></div>'}
+function calc(){
+ let rate=+$('rate').value,cost=+$('cost').value,avoided=Math.round(s.eligible*rate/100);
+ $('r').textContent=rate+'%';$('c').textContent='₹'+cost;
+ $('out').innerHTML='<b>'+avoided+'</b> fewer repeats &nbsp; · &nbsp; <b>₹'+num(cost*avoided)+'</b> gross<br>First-attempt rate &nbsp; '+pct(s.far)+' → '+pct((s.n-s.f+avoided)/s.n)
+}
+function table(){
+ let k=$('by').value,rows=group(active,k).sort((a,b)=>k==='week'?a.name-b.name:b.f-a.f);
+ $('score').innerHTML='<table><tr><th>'+{hub:'Hub',partner:'Partner',week:'Week'}[k]+'</th><th>Shipments</th><th>Late dispatch</th><th>First success</th><th>First misses</th><th>RTO</th><th>RTO rate</th><th>Pilot eligible</th></tr>'+rows.map(x=>'<tr><td>'+(k==='week'?x.name:'<button onclick="drill(\''+x.name+'\')">'+x.name+'</button>')+'</td>'+[num(x.n),pct(x.late/x.n),pct(x.far),x.f,x.rto,pct(x.rto/x.n),x.eligible].map(y=>'<td>'+y+'</td>').join('')+'</tr>').join('')+'</table>'
+}
+function draw(){
+ const hub=$('hub').value,p=$('partner').value,w=$('week').value;
+ active=data.filter(x=>(!hub||x.hub===hub)&&(!p||x.partner===p)&&(!w||x.week==w));s=sum(active);
+ $('stats').innerHTML=[['Shipments',num(s.n),new Set(active.map(r=>r.partner)).size+' partners in view'],['First-attempt delivery',pct(s.far),num(s.n-s.f)+' first deliveries'],['Repeat attempts',num(s.f),num(s.f-s.rto)+' delivered on retry'],['Return to origin',pct(s.rto),num(s.rto)+' shipments returned']].map(x=>'<div class="box"><div class="tag">'+x[0]+'</div><div class="kpi">'+x[1]+'</div><div class="sub">'+x[2]+'</div></div>').join('');
+ let rows=group(active,hub?'partner':'hub').sort((a,b)=>b.f-a.f),top=rows[0];
+ $('ranking').textContent='First misses by '+(hub?'partner in '+hub:'hub');
+ $('bars').innerHTML=rows.map((x,i)=>bar(x.name,x.f,top.f,i?'#078477':'#cb632e')).join('');
+ let topR=[...rows].sort((a,b)=>b.rto-a.rto)[0];
+ $('insight').innerHTML='<b>'+top.name+'</b> has '+top.f+' first misses across '+num(top.n)+' shipments. '+(rows.length>1?'For returns, review <b>'+topR.name+'</b> ('+topR.rto+' RTO). ':'Review route difficulty and dispatch timestamps before assigning responsibility. ' )+'<br><br>Check a late departure against the inbound scan, sort completion and rider handover. Identify where the delay first appears.';
+ let reasons=group(active.filter(x=>x.reason!=='None'),'reason').sort((a,b)=>b.n-a.n);
+ $('reasons').innerHTML=reasons.map(x=>bar(x.name,x.n,s.f,'#347694')).join('')||'No first misses';
+ let d=group(active,'dispatch');
+ $('split').innerHTML='<table><tr><th>Dispatch</th><th>First delivered</th><th>Rate</th></tr>'+d.map(x=>'<tr><td>'+x.name+'</td><td>'+num(x.n-x.f)+' / '+num(x.n)+'</td><td>'+pct(x.far)+'</td></tr>').join('')+'</table>';
+ $('gap').textContent=d.length===2?'By cutoff minus late = '+((d[1].far-d[0].far)*100).toFixed(1)+' percentage points. Simulated association only.':'One dispatch group in view.';
+ $('base').textContent=s.eligible+' shipments left late and missed their route window. Change the assumptions below.';calc();table()
+}
+function save(name,txt,mime){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:mime}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+$('csv').onclick=()=>save('Shipment_review.csv',[Object.keys(data[0]).join(','),...active.map(x=>Object.values(x).join(','))].join('\r\n'),'text/csv');
+$('hub').onchange=()=>{fill();$('by').value=$('hub').value?'partner':'hub';draw()};
+$('partner').onchange=()=>{if($('partner').value)drill($('partner').value);else{$('by').value='partner';draw()}};
+$('week').onchange=draw;$('by').onchange=table;$('rate').oninput=$('cost').oninput=calc;
+function reset(){$('hub').value=$('week').value='';$('rate').value=30;$('cost').value=24;$('by').value='hub';fill();draw()}
+$('reset').onclick=reset;$('focusHub').onclick=()=>{reset();drill('H04')};reset();
+const checks=[['Coverage and capacity','Map serviceable PIN codes and match route demand to rider availability. Identify a backup rider.'],['Sort accuracy','Trace 20 test parcels from inbound scan to route bag. Reconcile every ID before release.'],['Dispatch readiness','Compare sort completion and rider handover with the cutoff. Name the escalation owner.'],['Failed delivery','Role-play an unclear address and an unavailable customer. Record the correct reason and next action.'],['Proof and returns','Match delivery proof to the test manifest. Scan every undelivered parcel back into custody.'],['Cash control','Reconcile mock cash-on-delivery collections with receipts. Escalate any variance before sign-off.']];
+$('checks').innerHTML=checks.map(([t,d],i)=>'<div class="check"><b>0'+(i+1)+' &nbsp; '+t+'</b><p class="sub">'+d+'</p><select aria-label="'+t+'" id="v'+i+'"><option>Not checked</option><option>Pass</option><option>Gap</option></select><input aria-label="Evidence for '+t+'" placeholder="Evidence or correction, owner and due date" id="e'+i+'"></div>').join('');
+function verdict(){let done=checks.filter((x,i)=>$('v'+i).value==='Pass'&&$('e'+i).value.trim()).length;$('verdict').textContent=done+'/6 documented passes. '+(done===6?'Ready for a supervised pilot, subject to lead approval.':'Hold launch until all six checks have evidence and pass.')}
+$('checks').oninput=verdict;verdict();
+$('exportAudit').onclick=()=>save('Partner_review.txt',['Training simulation | Partner readiness',$('verdict').textContent,...checks.map(([t],i)=>t+' — '+$('v'+i).value+' | '+$('e'+i).value)].join('\r\n'),'text/plain');
+function tab(on){$('review').hidden=on;$('readiness').hidden=!on;$('perf').classList.toggle('on',!on);$('audit').classList.toggle('on',on)}
+$('perf').onclick=()=>tab(false);$('audit').onclick=()=>tab(true);
+</script></html>
